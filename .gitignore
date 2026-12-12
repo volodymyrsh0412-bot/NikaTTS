@@ -1,0 +1,10 @@
+error.txt
+apk/
+qmodel/
+logs/
+holos-log.txt
+holosy-log.txt
+golosy/
+*.onnx
+*.onnx.json
+holosy-path.txt

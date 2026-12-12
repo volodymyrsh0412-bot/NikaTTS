@@ -1,0 +1,226 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+env:
+  PIP_TORCH: pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache/restore@v4
+        with:
+          path: base-out
+          key: base-${{ hashFiles('tools/prep_base.py', 'tools/common.py', 'tools/requirements.txt') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          $PIP_TORCH
+          pip install -r tools/requirements.txt
+          python tools/prep_base.py base-out 2>&1 | tee log-base.txt
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: base-out
+          key: base-${{ hashFiles('tools/prep_base.py', 'tools/common.py', 'tools/requirements.txt') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: base
+          path: base-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-base
+          path: log-base.txt
+          if-no-files-found: ignore
+
+  lexuk:
+    needs: base
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache/restore@v4
+        with:
+          path: lexuk-out
+          key: lexuk-${{ matrix.part }}-${{ hashFiles('tools/lex_uk.py', 'tools/common.py', 'tools/prep_base.py', 'tools/requirements.txt') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/download-artifact@v4
+        if: steps.c.outputs.cache-hit != 'true'
+        with:
+          name: base
+          path: base-out
+      - if: steps.c.outputs.cache-hit != 'true'
+        env:
+          BUDGET_MIN: '170'
+        run: |
+          set -o pipefail
+          $PIP_TORCH
+          pip install -r tools/requirements.txt
+          python tools/lex_uk.py ${{ matrix.part }} 8 base-out/meta.json lexuk-out 2>&1 | tee log-lexuk-${{ matrix.part }}.txt
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: lexuk-out
+          key: lexuk-${{ matrix.part }}-${{ hashFiles('tools/lex_uk.py', 'tools/common.py', 'tools/prep_base.py', 'tools/requirements.txt') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexuk-${{ matrix.part }}
+          path: lexuk-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-lexuk-${{ matrix.part }}
+          path: log-lexuk-${{ matrix.part }}.txt
+          if-no-files-found: ignore
+
+  lexru:
+    needs: base
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache/restore@v4
+        with:
+          path: lexru-out
+          key: lexru-${{ hashFiles('tools/lex_ru.py', 'tools/common.py', 'tools/prep_base.py') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/download-artifact@v4
+        if: steps.c.outputs.cache-hit != 'true'
+        with:
+          name: base
+          path: base-out
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          sudo apt-get update && sudo apt-get install -y espeak-ng
+          pip install phonemizer wordfreq
+          python tools/lex_ru.py base-out/meta.json lexru-out 2>&1 | tee log-lexru.txt
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: lexru-out
+          key: lexru-${{ hashFiles('tools/lex_ru.py', 'tools/common.py', 'tools/prep_base.py') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexru
+          path: lexru-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-lexru
+          path: log-lexru.txt
+          if-no-files-found: ignore
+
+  piperlex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache/restore@v4
+        with:
+          path: piper-out
+          key: piperlex-${{ hashFiles('tools/piper_lex.py') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          sudo apt-get update && sudo apt-get install -y espeak-ng
+          pip install wordfreq phonemizer
+          pip install piper-phonemize || pip install piper-phonemize-cross || true
+          python -u tools/piper_lex.py piper-out 2>&1 | tee log-piperlex.txt
+          test -f piper-out/piper_lex.json
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: piper-out
+          key: piperlex-${{ hashFiles('tools/piper_lex.py') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piperlex
+          path: piper-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-piperlex
+          path: log-piperlex.txt
+          if-no-files-found: ignore
+
+  build:
+    needs: [base, lexuk, lexru, piperlex]
+    if: ${{ always() && needs.base.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/download-artifact@v4
+        with:
+          name: base
+          path: base-out
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: lexuk-*
+          path: lex-parts
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: lexru
+          path: lex-parts/ru
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: piperlex
+          path: piper-out
+      - run: |
+          set -o pipefail
+          mkdir -p android/app/src/main/assets
+          cp -r base-out/* android/app/src/main/assets/
+          rm -rf android/app/src/main/assets/voices
+          python tools/merge_lex.py lex-parts base-out/meta.json android/app/src/main/assets 2>&1 | tee log-merge.txt
+          if [ -f piper-out/piper_lex.json ]; then cp piper-out/piper_* android/app/src/main/assets/; fi
+          ls -la android/app/src/main/assets
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: gradle -p android assembleDebug --no-daemon -PverCode=${{ github.run_number }} -PupdRepo=${{ github.repository_owner }}/NikaTTS-updates
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk NikaTTS-${{ github.run_number }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NikaTTS-apk
+          path: NikaTTS-${{ github.run_number }}.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-merge
+          path: log-merge.txt
+          if-no-files-found: ignore

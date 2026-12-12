@@ -1,0 +1,38 @@
+package ua.nika.holos;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInstaller;
+import android.widget.Toast;
+
+/** відповідь установника Android на оновлення (підтвердити, встановлено, помилка). */
+public class UpdateReceiver extends BroadcastReceiver {
+    static final String ACTION = "ua.nika.holos.UPDATE_STATUS";
+
+    @Override
+    public void onReceive(Context c, Intent intent) {
+        int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+        if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
+            if (confirm != null) {
+                confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                try {
+                    c.startActivity(confirm);
+                } catch (Exception e) {
+                    Journal.add(c, "оновлення: вікно підтвердження не відкрилось " + e);
+                }
+            }
+            return;
+        }
+        if (status == PackageInstaller.STATUS_SUCCESS) {
+            Journal.add(c, "оновлення: встановлено");
+            return;
+        }
+        String msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
+        Journal.add(c, "оновлення: установник відповів " + status + " " + msg);
+        if (status != PackageInstaller.STATUS_FAILURE_ABORTED) {
+            Toast.makeText(c, c.getString(R.string.upd_fail, String.valueOf(msg)), Toast.LENGTH_LONG).show();
+        }
+    }
+}

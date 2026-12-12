@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ніка TTS</string>
+    <string name="main_info">Ніка TTS — синтезатор мовлення для Ніки, працює без інтернету. Голоси «Ніка»: українська, російська й англійська; мова кожного шматка тексту визначається сама. Наш словник наголосів ставить наголоси в українських словах. Натисніть кнопку голосу мови: він завантажиться один раз. Потім кнопка «Синтез мовлення»: виберіть «Ніка TTS».</string>
+    <string name="st_none">Голос ще не завантажено.</string>
+    <string name="st_have">Голос завантажено, готую до роботи…</string>
+    <string name="st_ready">Голос готовий до роботи.</string>
+    <string name="loading">Готую голос до роботи, зачекайте…</string>
+    <string name="btn_model">Завантажити якісну модель (приблизно 330 МБ)</string>
+    <string name="btn_model_redo">Завантажити голос ще раз</string>
+    <string name="model_redo_msg">Голос уже завантажено. Завантажити заново (приблизно 330 МБ)?</string>
+    <string name="yes">Так</string>
+    <string name="cancel">Скасувати</string>
+    <string name="dl_start">Завантажую голос. Потрібен інтернет, краще Wi-Fi. Не закривайте програму.</string>
+    <string name="dl_pct" formatted="true">Завантажено %1$d %% (%2$d з %3$d МБ)</string>
+    <string name="dl_pct_short" formatted="true">%1$d відсотків</string>
+    <string name="dl_mb" formatted="true">Завантажено %1$d МБ</string>
+    <string name="dl_ok">Голос завантажено. Готую його до роботи…</string>
+    <string name="dl_fail" formatted="true">Не вдалося завантажити голос: %1$s</string>
+    <string name="err_no_model">Голос ще не завантажено.</string>
+    <string name="err_load" formatted="true">Помилка: %1$s</string>
+    <string name="btn_voice" formatted="true">Голос: %1$s, %2$s</string>
+    <string name="btn_speed" formatted="true">Швидкість голосу «%1$s»: %2$d %%</string>
+    <string name="no_voices">Голосів немає</string>
+    <string name="kind_male">чоловічий</string>
+    <string name="kind_female">жіночий</string>
+    <string name="kind_child">дитячий</string>
+    <string name="voice_main"> (основний)</string>
+    <string name="voice_title">Виберіть голос</string>
+    <string name="voice_chosen" formatted="true">Вибрано голос %1$s</string>
+    <string name="speed_title" formatted="true">Швидкість голосу «%1$s»</string>
+    <string name="test_hint">Текст для перевірки голосу</string>
+    <string name="btn_listen">Прослухати</string>
+    <string name="btn_stop">Зупинити</string>
+    <string name="btn_tts">Синтез мовлення</string>
+    <string name="btn_selftest">Перевірка вимови</string>
+    <string name="selftest_result" formatted="true">Перевірка вимови: збіглося %1$d з %2$d речень. Слів у словнику: %3$d.</string>
+    <string name="synth_wait">Озвучую…</string>
+    <string name="synth_stats" formatted="true">Перша фраза готова за %1$d мс, весь текст за %2$d мс, звучить %3$d мс.</string>
+    <string name="sample_text">Привіт! Це Ніка TTS. Кнопка, двічі торкніться, щоб активувати.</string>
+    <string name="btn_journal">Журнал роботи</string>
+    <string name="journal_empty">Журнал порожній.</string>
+    <string name="copy">Копіювати</string>
+    <string name="clear">Очистити</string>
+    <string name="journal_copied">Журнал скопійовано</string>
+    <string name="journal_cleared">Журнал очищено</string>
+    <string name="cb_auto_update">Автоматичні оновлення</string>
+    <string name="btn_update_now">Перевірити оновлення зараз</string>
+    <string name="upd_version" formatted="true">Збірка: %1$d</string>
+    <string name="upd_norepo">У цій збірці немає адреси оновлень.</string>
+    <string name="upd_checking">Перевіряю оновлення…</string>
+    <string name="upd_none" formatted="true">Оновлень немає. У вас остання збірка %1$d.</string>
+    <string name="upd_found" formatted="true">Знайдено збірку %1$d. Завантажую…</string>
+    <string name="upd_installing" formatted="true">Встановлюю збірку %1$d. Підтвердіть встановлення.</string>
+    <string name="upd_fail" formatted="true">Оновлення не вдалося: %1$s</string>
+    <string name="upd_allow">Дозвольте Ніка TTS встановлювати застосунки, потім ще раз перевірте оновлення.</string>
+    <string name="btn_variant" formatted="true">Модель: %1$s</string>
+    <string name="variant_full">Ціла (стара, 330 МБ)</string>
+    <string name="variant_int8">Швидка, стиснута</string>
+    <string name="variant_title">Яку модель використовувати</string>
+    <string name="variant_need_download">Цю модель ще не завантажено. Натисніть «Завантажити».</string>
+    <string name="btn_model_int8">Завантажити швидку модель</string>
+    <string name="cb_xnnpack">Прискорення процесора (XNNPACK)</string>
+    <string name="btn_threads" formatted="true">Потоків процесора: %1$d</string>
+    <string name="threads_title" formatted="true">Скільки потоків процесора використовувати (ядер у телефоні: %1$d)</string>
+    <string name="btn_delete_other">Видалити модель, яка не вибрана</string>
+    <string name="delete_none">Іншої моделі на телефоні немає.</string>
+    <string name="delete_done" formatted="true">Видалено, звільнено %1$d МБ.</string>
+    <string name="busy">Ще озвучую попередній текст, зачекайте або натисніть «Зупинити».</string>
+    <string name="synth_load" formatted="true">Модель завантажувалась %1$d мс.</string>
+    <string name="btn_parallel" formatted="true">Готувати одночасно фраз: %1$d</string>
+    <string name="parallel_title">Скільки фраз готувати одночасно</string>
+    <string name="cb_pauses">Скорочувати довгі паузи</string>
+    <string name="synth_stats2" formatted="true">Перша фраза за %1$d мс, усе готове за %2$d мс, звучить %3$d мс. Пауз через очікування: %4$d, разом %5$d мс.</string>
+    <string name="btn_diag_save">Зберегти діагностику у файл</string>
+    <string name="btn_diag_share">Надіслати діагностику</string>
+    <string name="diag_saved" formatted="true">Діагностику збережено: %1$s</string>
+    <string name="cb_npu">Нейропроцесор Snapdragon (експеримент)</string>
+    <string name="npu_hint">Нейропроцесор увімкнено. Краще з якісною моделлю. Перше озвучення може готуватися довше: нейропроцесор налаштовується під модель.</string>
+    <string name="btn_max" formatted="true">Найбільша швидкість самої моделі: %1$d %%</string>
+    <string name="max_title">До якої швидкості говорить сама модель (вище цього програма прискорює звук сама). Більше = швидше готується, але може звучати гірше.</string>
+    <string name="synth_stats3" formatted="true">Перший звук за %1$d мс, усе готове за %2$d мс, звучить %3$d мс. Пауз через очікування: %4$d (%5$d мс). З пам\'яті: %6$d з %7$d частин.</string>
+    <string name="btn_cache_clear">Очистити пам\'ять фраз</string>
+    <string name="cache_cleared">Пам\'ять фраз очищено.</string>
+    <string name="watch_label">Ніка TTS: підготовка екрана</string>
+    <string name="watch_desc">Бачить тексти на екрані й заздалегідь готує їх голосом «Ніка TTS», щоб Ніка озвучувала їх одразу. Нічого не озвучує і не змінює дотики. Працює, лише коли «Голос Ніки» вибрано синтезатором.</string>
+    <string name="btn_watch_off">Підготовка екрана: вимкнена. Увімкнути</string>
+    <string name="btn_watch_on">Підготовка екрана: увімкнена</string>
+    <string name="watch_hint">У списку спеціальних можливостей знайдіть «Ніка TTS: підготовка екрана» і увімкніть.</string>
+    <string name="btn_cache" formatted="true">Пам\'ять фраз: до %1$s (зараз %2$s)</string>
+    <string name="cache_title">Скільки місця дати пам\'яті фраз</string>
+    <string name="variant_split">Потокова, швидкий старт (330 МБ)</string>
+    <string name="btn_model_v" formatted="true">Завантажити модель: %1$s</string>
+    <!-- Версія 16: легкі голоси Piper -->
+    <string name="lang_uk">Український</string>
+    <string name="lang_ru">Російський</string>
+    <string name="lang_en">Англійський</string>
+    <string name="err_no_piper" formatted="true">Голос %1$s ще не завантажено</string>
+    <string name="err_no_piper_any">Немає жодного завантаженого голосу «Ніка». Натисніть кнопку голосу угорі, він завантажиться.</string>
+    <string name="btn_engine_piper">Голоси: «Ніка», швидкі</string>
+    <string name="btn_engine_style">Голоси: живий, важкий (StyleTTS2)</string>
+    <string name="engine_title">Які голоси використовувати</string>
+    <string name="engine_piper">«Ніка», швидкі: мало гріють телефон, кожна мова — свій голос</string>
+    <string name="engine_style">Живий, важкий (StyleTTS2): найживіший звук, але повільний і гріє телефон</string>
+    <string name="btn_piper_voice" formatted="true">%1$s голос: %2$s, %3$s</string>
+    <string name="piper_have">завантажено</string>
+    <string name="piper_not_have" formatted="true">не завантажено, %1$d МБ</string>
+    <string name="piper_voice_title" formatted="true">%1$s голос</string>
+    <string name="piper_dl_start" formatted="true">Завантажую голос %1$s, приблизно %2$d МБ…</string>
+    <string name="piper_dl_ok" formatted="true">Голос %1$s завантажено і вибрано.</string>
+    <string name="btn_piper_threads" formatted="true">Потоків процесора для голосів «Ніка»: %1$d</string>
+    <string name="piper_threads_title">Скільки ядер процесора дає легкий голос. Менше — менше гріється і довше тримає батарея; більше — швидше готує довгий текст.</string>
+    <string name="btn_piper_delete">Видалити файли голосів, які не потрібні</string>
+    <string name="st_piper_none">Натисніть «Український голос: Ніка» (і, за бажанням, російський та англійський): голос завантажиться.</string>
+    <string name="err_voice_not_added" formatted="true">Голосу %1$s ще немає в репозиторії оновлень. Запустіть на комп\'ютері dodaty-holosy.bat.</string>
+    <string name="voice_have_already" formatted="true">Голос %1$s вже завантажено і вибрано.</string>
+    <string name="old_deleted" formatted="true">Старі голоси видалено, звільнено %1$d МБ.</string>
+    <string name="btn_tone" formatted="true">Тон голосу «%1$s»: %2$d %%</string>
+    <string name="btn_volume" formatted="true">Гучність голосу «%1$s»: %2$d %%</string>
+    <string name="tone_title" formatted="true">Тон голосу «%1$s». Більше — вищий голос.</string>
+    <string name="volume_title" formatted="true">Гучність голосу «%1$s». Понад 100 %% звук підсилюється.</string>
+    <string name="btn_dict" formatted="true">Мій словник: слів %1$d</string>
+    <string name="dict_title">Мій словник</string>
+    <string name="dict_msg">Кожен рядок: слово = як читати. Наприклад: ЗСУ = зе ес у. Великі й малі букви не важать.</string>
+    <string name="dict_hint">слово = як читати</string>
+    <string name="dict_save">Зберегти</string>
+    <string name="cb_cache">Пам\'ять фраз: те, що вже звучало, вдруге звучить миттєво</string>
+    <string name="cache_on">Пам\'ять фраз увімкнено.</string>
+    <string name="cache_off">Пам\'ять фраз вимкнено. Щоб звільнити місце, натисніть «Очистити пам\'ять фраз».</string>
+    <string name="cb_abbr">Скорочення з великих букв читати по буквах</string>
+    <string name="btn_src" formatted="true">Голос для мови «%1$s»: %2$s</string>
+    <string name="mix_src_title" formatted="true">Чим читати мову «%1$s»?</string>
+    <string name="mix_nika">голос «Ніка»</string>
+    <string name="mix_nika_lang" formatted="true">голос «Ніка», %1$s</string>
+    <string name="mix_other_engine">Голос іншого синтезатора телефона…</string>
+    <string name="mix_auto">автоматично: інший голос «Ніка»</string>
+    <string name="mix_off">вимкнено, числа читає голос мови</string>
+    <string name="mix_engine_title">Синтезатор</string>
+    <string name="mix_no_engines">У телефоні немає інших синтезаторів мовлення.</string>
+    <string name="mix_loading" formatted="true">Завантажую список голосів: %1$s…</string>
+    <string name="mix_voice_title" formatted="true">Голос синтезатора %1$s</string>
+    <string name="mix_engine_default">Голос синтезатора за замовчуванням</string>
+    <string name="mix_needs_net">потрібен інтернет</string>
+    <string name="mix_engine_fail" formatted="true">Синтезатор %1$s не запустився. Можна вибрати його голос за замовчуванням.</string>
+    <string name="mix_no_voices" formatted="true">Синтезатор %1$s не має окремих голосів цієї мови. Можна вибрати його голос за замовчуванням.</string>
+    <string name="btn_fallback" formatted="true">Запасний голос: %1$s</string>
+    <string name="mix_fallback_title">Запасний голос: читає, якщо голос мови не спрацював</string>
+    <string name="btn_numbers" formatted="true">Голос для чисел: %1$s</string>
+    <string name="mix_numbers_title">Окремий голос для всіх чисел</string>
+    <string name="btn_pause_sent" formatted="true">Додаткова пауза між реченнями: %1$d мс</string>
+    <string name="btn_pause_lang" formatted="true">Пауза при зміні мови: %1$d мс</string>
+    <string name="pause_sent_title">Додаткова пауза після кінця речення. 1000 мс — одна секунда.</string>
+    <string name="pause_lang_title">Пауза, коли текст переходить на іншу мову або інший голос</string>
+    <string name="ms_value" formatted="true">%1$d мс</string>
+    <string name="btn_dict_import">Додати слова в мій словник з файла</string>
+    <string name="btn_dict_share">Поділитися моїм словником</string>
+    <string name="dict_imported" formatted="true">Додано нових слів: %1$d. Усього в словнику: %2$d.</string>
+    <string name="cb_symbols">Читати назви смайлів і знаків (€, №, °, стрілки)</string>
+    <string name="btn_profiles" formatted="true">Профілі налаштувань: увімкнено «%1$s»</string>
+    <string name="btn_profiles_none">Профілі налаштувань</string>
+    <string name="profile_title">Профілі налаштувань</string>
+    <string name="profile_new">Зберегти поточні налаштування як новий профіль</string>
+    <string name="profile_overwrite" formatted="true">Записати поточні налаштування в профіль «%1$s»</string>
+    <string name="profile_on" formatted="true">Увімкнути профіль «%1$s»</string>
+    <string name="profile_on_active" formatted="true">Профіль «%1$s», увімкнено зараз</string>
+    <string name="profile_delete">Видалити профіль…</string>
+    <string name="profile_name">Назва профілю, наприклад: Книжки</string>
+    <string name="profile_name_empty">Введіть назву профілю.</string>
+    <string name="profile_saved" formatted="true">Профіль «%1$s» збережено.</string>
+    <string name="profile_loaded" formatted="true">Увімкнено профіль «%1$s».</string>
+    <string name="profile_deleted" formatted="true">Профіль «%1$s» видалено.</string>
+    <string name="btn_backup_save">Зберегти копію всіх налаштувань у файл</string>
+    <string name="btn_backup_load">Відновити налаштування з файла</string>
+    <string name="backup_saved">Копію налаштувань збережено.</string>
+    <string name="backup_loaded" formatted="true">Налаштування відновлено. Профілів: %1$d.</string>
+    <string name="err_file_open">Не вдалося відкрити вибір файла.</string>
+    <string name="err_file" formatted="true">Не вдалося: %1$s</string>
+    <string name="sec_open">розгорнуто</string>
+    <string name="sec_closed">згорнуто</string>
+    <string name="sec_voices">Голоси мов</string>
+    <string name="sec_lang">Мови і визначення мови</string>
+    <string name="langs_on_hint">Мови, які читати своїм голосом. Текст вимкненої мови читає голос увімкненої (основної) мови. Залиште одну — і все читатиметься одним голосом.</string>
+    <string name="cb_lang_uk">Українська</string>
+    <string name="cb_lang_ru">Російська</string>
+    <string name="cb_lang_en">Англійська</string>
+    <string name="langs_last">Хоча б одна мова має бути увімкнена</string>
+    <string name="sec_dict">Словник, скорочення, смайли</string>
+    <string name="sec_mix">Запасний голос, числа, паузи</string>
+    <string name="sec_profiles">Профілі і копія налаштувань</string>
+    <string name="sec_speed">Швидкодія</string>
+    <string name="sec_test">Прослухати голос і синтез мовлення</string>
+    <string name="sec_memory">Пам\'ять фраз</string>
+    <string name="sec_tools">Діагностика й оновлення</string>
+    <string name="mix_multi">Ніка мульти (один голос на три мови)</string>
+    <string name="btn_multi_have">Мультиголос «Ніка мульти»: завантажено. Видалити</string>
+    <string name="btn_multi_get" formatted="true">Мультиголос «Ніка мульти»: не завантажено, %1$d МБ. Завантажити</string>
+    <string name="multi_delete_title">Видалити мультиголос?</string>
+    <string name="multi_delete_msg">Мови, для яких вибрано «Ніка мульти», читатимуть звичайні голоси «Ніка», поки мультиголос не завантажите знову.</string>
+    <string name="multi_delete_yes">Видалити</string>
+    <string name="multi_deleted" formatted="true">Мультиголос видалено, звільнено %1$d МБ</string>
+    <string name="btn_main_lang" formatted="true">Основна мова: %1$s</string>
+    <string name="main_lang_auto" formatted="true">як у телефоні, зараз %1$s</string>
+    <string name="main_lang_title">Основна мова: нею читається текст, мову якого не можна визначити точно</string>
+    <string name="cb_keyboard">Набрані букви читати мовою розкладки клавіатури</string>
+    <string name="cb_mlkit">Розпізнавати мову довгих речень (ML Kit, без інтернету)</string>
+    <string name="cb_ignore_digits">Ігнорувати цифри при визначенні мови</string>
+    <string name="cb_numbers_cyr">Числа завжди кирилицею (навіть в англійському тексті)</string>
+    <string name="btn_scripts" formatted="true">Писемності (Юнікод): з окремим голосом %1$d</string>
+    <string name="scripts_title">Писемності: голос для тексту іншою абеткою</string>
+    <string name="script_off">вимкнено, читає основний голос</string>
+</resources>
